@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bake & Bite - Freshly Baked Happiness</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cookie&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles & Variables */
+        :root {
+            --beige: #f5e8d0;
+            --chocolate: #8B4513;
+            --cream: #FFF8E7;
+            --pastel-pink: #f8d7da;
+            --pastel-mint: #d1ecf1;
+            --text-dark: #5D4037;
+            --text-light: #8D6E63;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--cream);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Cookie', cursive;
+            color: var(--chocolate);
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+        }
+        
+        h2 {
+            font-size: 2.8rem;
+        }
+        
+        h3 {
+            font-size: 2rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--chocolate);
+            margin: 15px auto;
+        }
+        
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--chocolate);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: #6b330a;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-social {
+            margin: 10px;
+            padding: 10px 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-social i {
+            margin-right: 8px;
+        }
+        
+        .btn-facebook {
+            background-color: #3b5998;
+        }
+        
+        .btn-instagram {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            background-color: var(--beige);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 24px;
+        }
+        
+        .logo-text {
+            font-family: 'Cookie', cursive;
+            font-size: 1.8rem;
+            color: var(--chocolate);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            color: var(--chocolate);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--chocolate);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .about-image-placeholder {
+            width: 100%;
+            height: 300px;
+            background-color: var(--beige);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+        
+        /* Cookies Section */
+        .cookies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .cookie-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cookie-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .cookie-image {
+            height: 200px;
+            background-color: var(--beige);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        
+        .cookie-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cookie-content h3 {
+            margin-bottom: 10px;
+        }
+        
+        .cookie-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--chocolate);
+            margin: 10px 0;
+        }
+        
+        .cookie-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            overflow: hidden;
+        }
+        
+        .quantity-btn {
+            background: none;
+            border: none;
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .quantity-display {
+            width: 40px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .add-to-cart {
+            background-color: var(--chocolate);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #6b330a;
+        }
+        
+        /* Cart Section */
+        .cart-section {
+            background-color: var(--beige);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 50px;
+            text-align: center;
+        }
+        
+        .cart-total {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        
+        /* Order Section */
+        .order-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        
+        .order-info {
+            background-color: var(--beige);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .gallery-item {
+            height: 250px;
+            background-color: var(--beige);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(139, 69, 19, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .gallery-overlay span {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        /* Contact Section */
+        .contact-content {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .contact-form {
+            flex: 1;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+        
+        .contact-info {
+            flex: 1;
+            background-color: var(--beige);
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--chocolate);
+            color: white;
+            border-radius: 50%;
+            margin-right: 10px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: #6b330a;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--chocolate);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: modalFade 0.3s;
+        }
+        
+        @keyframes modalFade {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+        
+        .receipt {
+            font-family: monospace;
+            text-align: left;
+        }
+        
+        .receipt-header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 10px;
+        }
+        
+        .receipt-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .receipt-total {
+            border-top: 1px dashed #ddd;
+            padding-top: 10px;
+            margin-top: 10px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        /* Newsletter Popup */
+        .newsletter-popup {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            padding: 25px;
+            max-width: 350px;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .newsletter-popup.show {
+            display: block;
+            animation: popupSlide 0.5s ease;
+        }
+        
+        @keyframes popupSlide {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .close-popup {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+        
+        /* Loading Buffer */
+        .buffer-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .buffer-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        
+        .buffer-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--beige);
+            border-top: 5px solid var(--chocolate);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .buffer-message {
+            font-size: 1.2rem;
+            color: var(--chocolate);
+            margin-bottom: 15px;
+        }
+        
+        /* Music Toggle */
+        .music-toggle {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: var(--chocolate);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background-color: var(--chocolate);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            z-index: 1000;
+            animation: fadeOut 2s forwards;
+            display: none;
+        }
+        
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            70% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-content {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .social-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-social {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            h3 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            section {
+                padding: 50px 0;
+            }
+            
+            .hero {
+                height: 60vh;
+            }
+            
+            .cookie-image {
+                height: 180px;
+            }
+            
+            .gallery-item {
+                height: 200px;
+            }
+            
+            .cookie-controls {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .quantity-controls {
+                align-self: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <div class="logo-img">🍪</div>
+                    <div class="logo-text">Bake & Bite</div>
+                </div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">Our Story</a></li>
+                    <li><a href="#cookies">Our Cookies</a></li>
+                    <li><a href="#order">Order Now</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Freshly baked happiness in every bite.</h1>
+            <p>Welcome to Bake & Bite — a 2025 home bakery that believes cookies taste better when baked with love.</p>
+            <a href="#cookies" class="btn">Order Now</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Our Story</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>It all started in 2025, with a passion for baking and a dream to spread smiles one cookie at a time. At Bake & Bite, every batch is made fresh — no shortcuts, just heart.</p>
+                    <p>Our journey began in a small home kitchen in Naic, Cavite, where the aroma of freshly baked cookies would fill the air and bring joy to our family and friends. That joy quickly spread, and soon we were sharing our creations with the entire community.</p>
+                    <p>Today, we continue to bake with the same love and dedication, using only the finest ingredients to create cookies that are soft, warm, and full of sweetness.</p>
+                </div>
+                <div class="about-image">
+                    <div class="about-image-placeholder">👩‍🍳</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cookies Section -->
+    <section id="cookies">
+        <div class="container">
+            <h2 class="section-title">Our Cookies</h2>
+            <div class="cookies-grid">
+                <!-- Cookie 1 -->
+                <div class="cookie-card">
+                    <div class="cookie-image">🟤</div>
+                    <div class="cookie-content">
+                        <h3>Chip Chip Hooray</h3>
+                        <p>Classic, chewy chocolate chip goodness.</p>
+                        <div class="cookie-price">₱40</div>
+                        <div class="cookie-controls">
+                            <div class="quantity-controls">
+                                <button class="quantity-btn minus" data-cookie="chip">-</button>
+                                <div class="quantity-display" data-cookie="chip">0</div>
+                                <button class="quantity-btn plus" data-cookie="chip">+</button>
+                            </div>
+                            <button class="add-to-cart" data-cookie="chip">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cookie 2 -->
+                <div class="cookie-card">
+                    <div class="cookie-image">🍫</div>
+                    <div class="cookie-content">
+                        <h3>Choco Bliss</h3>
+                        <p>Deep, rich, double-chocolate indulgence.</p>
+                        <div class="cookie-price">₱40</div>
+                        <div class="cookie-controls">
+                            <div class="quantity-controls">
+                                <button class="quantity-btn minus" data-cookie="choco">-</button>
+                                <div class="quantity-display" data-cookie="choco">0</div>
+                                <button class="quantity-btn plus" data-cookie="choco">+</button>
+                            </div>
+                            <button class="add-to-cart" data-cookie="choco">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cookie 3 -->
+                <div class="cookie-card">
+                    <div class="cookie-image">🔴</div>
+                    <div class="cookie-content">
+                        <h3>Velvet Kiss</h3>
+                        <p>Red velvet dream with white chocolate bits.</p>
+                        <div class="cookie-price">₱40</div>
+                        <div class="cookie-controls">
+                            <div class="quantity-controls">
+                                <button class="quantity-btn minus" data-cookie="velvet">-</button>
+                                <div class="quantity-display" data-cookie="velvet">0</div>
+                                <button class="quantity-btn plus" data-cookie="velvet">+</button>
+                            </div>
+                            <button class="add-to-cart" data-cookie="velvet">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cookie 4 -->
+                <div class="cookie-card">
+                    <div class="cookie-image">🍪🔥</div>
+                    <div class="cookie-content">
+                        <h3>Cookie 'n' Campfire</h3>
+                        <p>Toasty marshmallow, gooey chocolate, graham crunch.</p>
+                        <div class="cookie-price">₱60</div>
+                        <div class="cookie-controls">
+                            <div class="quantity-controls">
+                                <button class="quantity-btn minus" data-cookie="campfire">-</button>
+                                <div class="quantity-display" data-cookie="campfire">0</div>
+                                <button class="quantity-btn plus" data-cookie="campfire">+</button>
+                            </div>
+                            <button class="add-to-cart" data-cookie="campfire">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cart Section -->
+            <div class="cart-section">
+                <div class="cart-total">Total: ₱<span id="total-price">0</span></div>
+                <button class="btn" id="checkout-btn">Checkout</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section id="order">
+        <div class="container">
+            <h2 class="section-title">Order Now</h2>
+            <div class="order-content">
+                <p>You can place your orders through Facebook or Instagram! Just message us and we'll take care of the rest.</p>
+                <div class="social-buttons">
+                    <a href="https://facebook.com/Bake&Bite" class="btn btn-social btn-facebook"><i class="fab fa-facebook-f"></i> Message us on Facebook</a>
+                    <a href="https://instagram.com/bake.ndbite" class="btn btn-social btn-instagram"><i class="fab fa-instagram"></i> Message us on Instagram</a>
+                </div>
+                <div class="order-info">
+                    <h3>Delivery Information</h3>
+                    <p><strong>Baking Days:</strong> Friday and Saturday</p>
+                    <p><strong>Delivery Areas:</strong> Naic, Cavite only</p>
+                    <p><strong>Cut-off Time:</strong> 3 PM for same-week delivery</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <h2 class="section-title">Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    🟤
+                    <div class="gallery-overlay"><span>Chip Chip Hooray</span></div>
+                </div>
+                <div class="gallery-item">
+                    🍫
+                    <div class="gallery-overlay"><span>Choco Bliss</span></div>
+                </div>
+                <div class="gallery-item">
+                    🔴
+                    <div class="gallery-overlay"><span>Velvet Kiss</span></div>
+                </div>
+                <div class="gallery-item">
+                    🍪🔥
+                    <div class="gallery-overlay"><span>Cookie 'n' Campfire</span></div>
+                </div>
+                <div class="gallery-item">
+                    🎁
+                    <div class="gallery-overlay"><span>Cookie Box</span></div>
+                </div>
+                <div class="gallery-item">
+                    🍪
+                    <div class="gallery-overlay"><span>Fresh Batch</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-form">
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p>We'd love to hear from you! Whether you have questions about our cookies, want to place a custom order, or just want to say hello, feel free to reach out.</p>
+                    <p><strong>Follow us on social media:</strong></p>
+                    <div class="social-links">
+                        <a href="https://facebook.com/Bake&Bite"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/bake.ndbite"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Made with love. Baked fresh daily. © 2025 Bake & Bite.</p>
+        </div>
+    </footer>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkout-modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div class="receipt">
+                <div class="receipt-header">
+                    <h3>Bake & Bite</h3>
+                    <p>Thank you for your order!</p>
+                </div>
+                <div id="receipt-items">
+                    <!-- Receipt items will be inserted here -->
+                </div>
+                <div class="receipt-total">
+                    <span>Total:</span>
+                    <span>₱<span id="receipt-total">0</span></span>
+                </div>
+                <div class="receipt-header">
+                    <p id="receipt-date"></p>
+                    <p>We'll contact you shortly to confirm your order!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Buffer Popup -->
+    <div class="buffer-popup" id="buffer-popup">
+        <div class="buffer-content">
+            <div class="buffer-spinner"></div>
+            <div class="buffer-message" id="buffer-message">Adding to cart...</div>
+            <button class="btn" id="buffer-ok-btn" style="display: none;">OK</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">Item added to cart!</div>
+
+    <!-- Newsletter Popup -->
+    <div class="newsletter-popup" id="newsletter-popup">
+        <button class="close-popup">&times;</button>
+        <h3>Join our Sweet Club!</h3>
+        <p>Get exclusive treats, special offers, and baking tips delivered to your inbox.</p>
+        <form class="newsletter-form">
+            <input type="email" placeholder="Your email address" required>
+            <button type="submit" class="btn">Subscribe</button>
+        </form>
+    </div>
+
+    <!-- Music Toggle -->
+    <div class="music-toggle" id="music-toggle">
+        <i class="fas fa-music"></i>
+    </div>
+
+    <script>
+        // Cookie data
+        const cookies = {
+            chip: { name: "Chip Chip Hooray", price: 40, quantity: 0 },
+            choco: { name: "Choco Bliss", price: 40, quantity: 0 },
+            velvet: { name: "Velvet Kiss", price: 40, quantity: 0 },
+            campfire: { name: "Cookie 'n' Campfire", price: 60, quantity: 0 }
+        };
+
+        // DOM Elements
+        const quantityDisplays = document.querySelectorAll('.quantity-display');
+        const minusButtons = document.querySelectorAll('.quantity-btn.minus');
+        const plusButtons = document.querySelectorAll('.quantity-btn.plus');
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        const totalPriceElement = document.getElementById('total-price');
+        const checkoutButton = document.getElementById('checkout-btn');
+        const checkoutModal = document.getElementById('checkout-modal');
+        const closeModalButton = document.querySelector('.close-modal');
+        const receiptItemsElement = document.getElementById('receipt-items');
+        const receiptTotalElement = document.getElementById('receipt-total');
+        const receiptDateElement = document.getElementById('receipt-date');
+        const mobileMenuButton = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        const newsletterPopup = document.getElementById('newsletter-popup');
+        const closePopupButton = document.querySelector('.close-popup');
+        const musicToggle = document.getElementById('music-toggle');
+        const bufferPopup = document.getElementById('buffer-popup');
+        const bufferMessage = document.getElementById('buffer-message');
+        const bufferOkBtn = document.getElementById('buffer-ok-btn');
+        const toast = document.getElementById('toast');
+
+        // Initialize
+        updateTotalPrice();
+
+        // Event Listeners for Quantity Controls
+        minusButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const cookieType = button.getAttribute('data-cookie');
+                if (cookies[cookieType].quantity > 0) {
+                    cookies[cookieType].quantity--;
+                    updateQuantityDisplay(cookieType);
+                    updateTotalPrice();
+                }
+            });
+        });
+
+        plusButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const cookieType = button.getAttribute('data-cookie');
+                cookies[cookieType].quantity++;
+                updateQuantityDisplay(cookieType);
+                updateTotalPrice();
+            });
+        });
+
+        // Event Listeners for Add to Cart
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const cookieType = button.getAttribute('data-cookie');
+                if (cookies[cookieType].quantity === 0) {
+                    cookies[cookieType].quantity = 1;
+                    updateQuantityDisplay(cookieType);
+                }
+                updateTotalPrice();
+                
+                // Show simple toast notification
+                showToast();
+            });
+        });
+
+        // Checkout Button
+        checkoutButton.addEventListener('click', () => {
+            const total = calculateTotal();
+            if (total > 0) {
+                // Show buffer popup
+                showBufferPopup("Processing your order...");
+                
+                // After delay, show receipt
+                setTimeout(() => {
+                    hideBufferPopup();
+                    
+                    // Play cash register sound
+                    const audio = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA');
+                    audio.play().catch(e => console.log("Audio play failed:", e));
+                    
+                    // Show receipt
+                    showReceipt();
+                    
+                    // Reset cart
+                    resetCart();
+                }, 2000);
+            } else {
+                alert('Your cart is empty! Please add some cookies before checking out.');
+            }
+        });
+
+        // Toast Notification Function
+        function showToast() {
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 2000);
+        }
+
+        // Buffer Popup Functions
+        function showBufferPopup(message) {
+            bufferMessage.textContent = message;
+            bufferOkBtn.style.display = 'none';
+            bufferPopup.style.display = 'flex';
+        }
+
+        function hideBufferPopup() {
+            bufferPopup.style.display = 'none';
+        }
+
+        // Close Modal
+        closeModalButton.addEventListener('click', () => {
+            checkoutModal.style.display = 'none';
+        });
+
+        // Mobile Menu Toggle
+        mobileMenuButton.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Newsletter Popup
+        setTimeout(() => {
+            newsletterPopup.classList.add('show');
+        }, 3000);
+
+        closePopupButton.addEventListener('click', () => {
+            newsletterPopup.classList.remove('show');
+        });
+
+        // Music Toggle
+        let musicPlaying = false;
+        musicToggle.addEventListener('click', () => {
+            musicPlaying = !musicPlaying;
+            if (musicPlaying) {
+                musicToggle.innerHTML = '<i class="fas fa-volume-up"></i>';
+                // In a real implementation, you would play background music here
+            } else {
+                musicToggle.innerHTML = '<i class="fas fa-music"></i>';
+                // In a real implementation, you would pause background music here
+            }
+        });
+
+        // Functions
+        function updateQuantityDisplay(cookieType) {
+            const display = document.querySelector(`.quantity-display[data-cookie="${cookieType}"]`);
+            display.textContent = cookies[cookieType].quantity;
+        }
+
+        function updateTotalPrice() {
+            const total = calculateTotal();
+            totalPriceElement.textContent = total;
+        }
+
+        function calculateTotal() {
+            let total = 0;
+            for (const cookieType in cookies) {
+                total += cookies[cookieType].price * cookies[cookieType].quantity;
+            }
+            return total;
+        }
+
+        function showReceipt() {
+            // Update receipt content
+            receiptItemsElement.innerHTML = '';
+            let total = 0;
+            
+            for (const cookieType in cookies) {
+                if (cookies[cookieType].quantity > 0) {
+                    const itemTotal = cookies[cookieType].price * cookies[cookieType].quantity;
+                    total += itemTotal;
+                    
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'receipt-item';
+                    itemElement.innerHTML = `
+                        <span>${cookies[cookieType].name} x${cookies[cookieType].quantity}</span>
+                        <span>₱${itemTotal}</span>
+                    `;
+                    receiptItemsElement.appendChild(itemElement);
+                }
+            }
+            
+            receiptTotalElement.textContent = total;
+            
+            // Set current date
+            const now = new Date();
+            receiptDateElement.textContent = now.toLocaleString();
+            
+            // Show modal
+            checkoutModal.style.display = 'flex';
+        }
+
+        function resetCart() {
+            for (const cookieType in cookies) {
+                cookies[cookieType].quantity = 0;
+                updateQuantityDisplay(cookieType);
+            }
+            updateTotalPrice();
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Contact form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+
+        // Newsletter form submission
+        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for subscribing to our Sweet Club!');
+            this.reset();
+            newsletterPopup.classList.remove('show');
+        });
+    </script>
+</body>
+</html>
